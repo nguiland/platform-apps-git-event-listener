@@ -1,0 +1,23 @@
+# Go build artifacts
+bin/
+build/
+dist/
+*.exe
+*.test
+
+# Go tooling/cache
+vendor/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files that aren't needed inside the image
+Dockerfile
+.dockerignore
