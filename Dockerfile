@@ -3,16 +3,7 @@ FROM golang:1.26.4-alpine3.22 AS builder
 WORKDIR /src
 
 COPY go.mod go.sum ./
-RUN attempt=1; \
-    until go mod download; do \
-      if [ "$attempt" -ge 3 ]; then \
-        echo "go mod download failed after ${attempt} attempts"; \
-        exit 1; \
-      fi; \
-      attempt=$((attempt + 1)); \
-      echo "go mod download failed; retrying (attempt ${attempt}/3)"; \
-      sleep $((attempt * 5)); \
-    done
+RUN go mod download
 
 COPY . .
 
