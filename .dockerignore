@@ -21,3 +21,6 @@ Thumbs.db
 # Docker files that aren't needed inside the image
 Dockerfile
 .dockerignore
+
+# Version control
+**/.git
