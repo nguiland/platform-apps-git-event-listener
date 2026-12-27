@@ -12,7 +12,8 @@ ARG SOURCE_DATE_EPOCH
 RUN CGO_ENABLED=0 GOOS=linux go build \
     -trimpath \
     -o /git-event-listener . && \
-    touch -d "@${SOURCE_DATE_EPOCH}" /git-event-listener
+    if [ -n "${SOURCE_DATE_EPOCH:-}" ]; then touch -d "@${SOURCE_DATE_EPOCH}" /git-event-listener; fi && \
+    rm -rf /root/.cache/go-build
 
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
